@@ -1,0 +1,181 @@
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 20px;
+    background: #09224e;
+    color: #f9f3f3;
+    opacity: 0;
+    animation: fadeInBody 1.5s ease forwards;
+}
+
+
+@keyframes fadeInBody {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+
+header {
+    text-align: center;
+    padding: 20px;
+    transform: translateY(-30px);
+    opacity: 0;
+    animation: slideDown 1.3s ease forwards;
+}
+
+@keyframes slideDown {
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* Section Fade & Slide */
+section {
+    margin-top: 30px;
+    padding: 20px;
+    background: rgba(110, 132, 245, 0.727);
+    border-radius: 8px;
+    opacity: 0;
+    transform: translateY(25px);
+    animation: sectionFade 1.2s ease forwards;
+}
+
+section:nth-of-type(1) { animation-delay: 0.3s; }
+section:nth-of-type(2) { animation-delay: 0.6s; }
+section:nth-of-type(3) { animation-delay: 0.9s; }
+
+@keyframes sectionFade {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Form styling */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: 300px;
+}
+
+/* Inputs */
+input, button {
+    padding: 10px;
+    border-radius: 5px;
+    border: 1px solid #bbb;
+    transition: 0.3s ease;
+}
+
+
+input:focus {
+    border-color: #ff4c4c;
+    transform: scale(1.03);
+}
+
+
+button {
+    background: #ff4c4c;
+    color: white;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+
+button:hover {
+    background: #ff1f1f;
+    transform: scale(1.05);
+    box-shadow: 0 0 12px rgba(255, 70, 70, 0.5);
+}
+
+
+video {
+    border-radius: 10px;
+    transition: transform 0.4s ease;
+}
+
+video:hover {
+    transform: scale(1.02);
+}
+
+/* Floating music notes container */
+.music-notes {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+
+.note {
+    position: absolute;
+    bottom: -10px;
+    color: #8a5959;
+    opacity: 0;
+    animation: floatUp 4s linear forwards;
+    text-shadow: 0 0 10px rgba(231, 140, 140, 0.7);
+}
+
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0);
+        opacity: 0;
+    }
+    25% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-120vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+
+
+.star-artist {
+    text-align: center;
+}
+
+
+.artist-card {
+    display: inline-block;
+    margin-top: 20px;
+    transition: transform 0.5s ease;
+}
+
+
+.artist-card img {
+    width: 180px;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 4px solid rgba(200, 150, 255, 0.6);
+    box-shadow: 
+        0 0 20px rgba(160, 120, 255, 0.7),
+        0 0 35px rgba(120, 80, 255, 0.6),
+        0 0 60px rgba(80, 40, 255, 0.5);
+    transition: 0.4s ease;
+}
+
+
+.artist-card:hover img {
+    transform: scale(1.08) rotate(3deg);
+    box-shadow:
+        0 0 30px rgba(200, 150, 255, 1),
+        0 0 60px rgba(160, 120, 255, 0.8),
+        0 0 90px rgba(120, 80, 255, 0.7);
+}
+
+.artist-name {
+    margin-top: 12px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #e8dfff;
+    text-shadow: 0 0 10px #a070ff, 0 0 20px #7a35ff;
+}
